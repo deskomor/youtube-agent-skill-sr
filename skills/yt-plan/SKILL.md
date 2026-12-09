@@ -1,46 +1,48 @@
 ---
 name: yt-plan
 description: >-
-  Plan a week or a month of YouTube uploads - what to post, when, and in
-  what order, sized to the creator's actual capacity. Use for "plan my
-  week", "content calendar", "what should I post", "I have no idea what to
-  make next".
+  Isplaniraj nedelju ili mesec objava na YouTube-u — šta da objaviš, kada i
+  kojim redom, u skladu sa stvarnim kapacitetom autora. Koristi za „plan my
+  week“ / „isplaniraj mi nedelju“, „content calendar“ / „kalendar sadržaja“,
+  „what should I post“ / „šta da objavim“ ili „I have no idea what to make
+  next“ / „ne znam šta sledeće da napravim“.
 ---
 
 # yt-plan
 
-A plan that does not fit the week is a list of regrets. Ask two questions before writing anything:
-**how many hours do you actually have**, and **what is already half-made**.
+Plan koji ne može da stane u nedelju samo je spisak razloga za kajanje. Postavi dva pitanja pre nego
+što napišeš bilo šta: **koliko sati zaista imaš** i **šta je već napola završeno**.
 
-## Before you write
+## Pre nego što počneš da pišeš
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+1. Pročitaj `~/.claude/youtube/voice.md` ako postoji. To je profil korisnikovog glasa: kako govori
+   pred kamerom, koje reči nikad ne koristi, kome se obraća i šta neće tvrditi. Ako fajl ne
+   postoji, traži **tri njegova videa**, pročitaj ih ili napravi transkript, zaključi kakav mu je glas
+   i napiši fajl. Skripta napisana pogrešnim glasom gora je nego da skripte nema, jer mora da je
+   izgovori naglas.
+2. Nikad ne izmišljaj broj, rezultat ili izvor. Ako bi neki podatak pojačao tekst, a nemaš ga,
+   traži ga ili napiši rečenicu bez njega.
 
-## The shape of a week
+## Kako izgleda jedna nedelja
 
-- **One anchor.** The video the week is for. It gets the most time and it goes out on the day the
-  channel's own analytics say is best - ask for that, do not assume Tuesday.
-- **One cheap one.** Built from something that exists: a clip, a reaction, a follow-up to the
-  comment that got the most replies last week.
-- **Shorts from the anchor.** Three, cut from the long video, not written separately. `/yt-shorts`
-  finds them.
+- **Jedan glavni video.** Video oko kog se gradi cela nedelja. Dobija najviše vremena i objavljuje
+  se onog dana koji analitika samog kanala pokazuje kao najbolji — traži taj podatak, ne pretpostavljaj
+  da je utorak.
+- **Jedan video koji traži malo truda.** Nastaje od nečega što već postoji: klipa, reakcije ili nastavka komentara
+  koji je prošle nedelje dobio najviše odgovora.
+- **Shorts iz glavnog videa.** Tri komada, isečena iz dugačkog videa, a ne zasebno napisana.
+  `/yt-shorts` ih pronalazi.
 
-Three uploads on a seven-day week, not seven. A plan that posts daily is not a plan anyone
-recognises, and the empty days are what make the filled ones survive a bad week.
+Tri objave u sedmodnevnoj nedelji, ne sedam. Plan sa svakodnevnim objavama nije plan koji iko može
+da prati, a prazni dani omogućavaju da planirani dani prežive lošu nedelju.
 
-## What to hand back
+## Šta da predaš
 
-A table: day, format, working title, the one sentence it promises, and what already exists for it.
-Then the honest line at the bottom - how many hours this costs, and what to drop first if the week
-goes wrong.
+Tabelu: dan, format, radni naslov, jednu rečenicu koja opisuje obećanje videa i ono što već postoji
+za njega. Zatim na dnu napiši iskrenu procenu — koliko sati sve ovo traži i šta prvo treba izbaciti
+ako nedelja krene naopako.
 
-## The gate
+## Završna provera
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Ovde se ništa ne objavljuje. Ova veština piše, a ti objavljuješ. Svaki rezultat se završava blokom
+koji korisnik kopira, a poslednji red svakog pokretanja je pitanje: **objavljuješ ili menjaš?**

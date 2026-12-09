@@ -1,109 +1,90 @@
-# The YouTube agent skill
+# Veštine za vođenje YouTube kanala uz Claude
 
-Eleven Claude skills that run a YouTube channel. Free, MIT, no signup, no API key, nothing to
-connect.
+Jedanaest veština za vođenje YouTube kanala. Besplatne su, pod MIT licencom. Ne moraš da se registruješ, unosiš API ključ niti povezuješ nalog.
 
-One of them writes your script off 21 hook formulas and scores the hook before you waste a take on
-it. One lints the title and the thumbnail as a single pairing, because writing them separately is
-why half of your click surface says the same thing twice. One reads your audience-retention export
-and tells you the exact second people left and what you were saying when they did. One turns a
-transcript into an edit decision list. One finds the Shorts already hiding inside a long video. One
-goes and finds what is working in your niche and ranks it by how far each video beat its own
-channel, not by how big the channel is.
+Jedna veština piše scenario uz 21 formulu za uvod i ocenjuje uvod pre nego što potrošiš vreme na snimanje. Druga proverava naslov i sličicu zajedno: kad ih pripremaš odvojeno, lako se desi da na oba mesta piše isto. Treća čita podatke o zadržavanju publike i pokazuje ti u kojoj su sekundi gledaoci otišli i šta si tada govorio. Jedna pretvara transkript u spisak rezova za montažu, a druga u dugom videu pronalazi delove za Shorts. Tu je i veština koja otkriva šta prolazi u tvojoj niši: ne rangira videe po veličini kanala, već po tome koliko je svaki nadmašio uobičajeni broj pregleda na sopstvenom kanalu.
 
-**Nothing gets published until you do it.** These skills write. You upload.
+**Ništa se ne objavljuje dok ti to ne uradiš.** Veštine pišu. Ti otpremaš video.
 
-## Install
+Srpski prevod projekta [YouTube Agent Skill](https://github.com/Jakeschincariol/youtube-agent-skill) autora Jakea Schincariola.
 
-Paste this into Claude:
+## Instalacija
+
+Ako je repozitorijum privatan, za instalaciju koristi GitHub nalog koji ima pristup.
+
+Nalepi ovo u razgovor sa alatom Claude:
 
 ```
-https://github.com/Jakeschincariol/youtube-agent-skill
+https://github.com/deskomor/youtube-agent-skill-sr
 
-Install this skill, then confirm /yt-script works.
+Instaliraj ovaj paket veština i proveri da li radi /yt-script.
 ```
 
-Or do it yourself, in Claude Code:
+Možeš i samostalno, u alatu Claude Code:
 
 ```bash
-git clone https://github.com/Jakeschincariol/youtube-agent-skill.git
-cp -r youtube-agent-skill/skills/yt-* ~/.claude/skills/
+git clone https://github.com/deskomor/youtube-agent-skill-sr.git
+cp -r youtube-agent-skill-sr/skills/yt-* ~/.claude/skills/
 ```
 
-Or as a plugin:
+Ili instaliraj paket kao dodatak:
 
 ```
-/plugin marketplace add Jakeschincariol/youtube-agent-skill
-/plugin install youtube-agent
+/plugin marketplace add deskomor/youtube-agent-skill-sr
+/plugin install youtube-agent@youtube-agent-skill-sr
 ```
 
-Project-local instead of global: copy the same folders into your repo's `.claude/skills/`. No Claude
-Code at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You lose the six
-Python tools, which is most of the point of `/yt-script`, `/yt-retention` and `/yt-edit`, but the
-rest works.
+Ako već imaš ovaj prevedeni repozitorijum, iz njegovog korenskog direktorijuma pokreni `cp -r skills/yt-* ~/.claude/skills/` da instaliraš lokalni prevod.
 
-Then spend ten minutes on [`templates/voice.md`](templates/voice.md). Copy it to
-`~/.claude/youtube/voice.md` and fill it in, or send Claude three of your own videos and say "write
-my voice.md from these". Every skill reads that file. It matters more here than anywhere else,
-because you have to say the words out loud.
+Za instalaciju samo u jednom projektu, kopiraj iste direktorijume u `.claude/skills/` tog repozitorijuma. Ne koristiš Claude Code? Nalepi sadržaj bilo kog fajla `SKILL.md` na početak razgovora. U tom razgovoru dobijaš uputstva izabrane veštine, ali ne i šest Python alata. Bez njih veštine `/yt-script`, `/yt-retention` i `/yt-edit` gube dobar deo svoje vrednosti; ostalo radi.
 
-## The eleven
+Zatim odvoji deset minuta za [šablon `voice.md`](templates/voice.md). Kopiraj ga u `~/.claude/youtube/voice.md` i popuni, ili pošalji alatu Claude tri svoja videa i napiši: „Na osnovu ovih videa napiši moj voice.md.“ Svaka veština čita taj fajl. Tvoj način govora je ovde posebno važan, jer ćeš tekst izgovarati naglas.
 
-| command | what it does |
+## Jedanaest veština
+
+| Komanda | Šta radi |
 | --- | --- |
-| `/yt-script` | One idea into a script. Five hooks off [21 formulas](skills/yt-script/hooks.json), scored, then the spoken script with the retention beats marked. |
-| `/yt-package` | Title and thumbnail as one pairing, linted for truncation, duplication and vagueness. |
-| `/yt-edit` | A transcript into an edit decision list: dead air, filler cues, retakes, with timecodes. |
-| `/yt-comment` | The comment section triaged into four piles, then replies in your voice. Says which one to pin. |
-| `/yt-plan` | A week that fits the hours you actually have. One anchor, one cheap one, three Shorts. |
-| `/yt-viral` | What is working in your niche, ranked by multiple over each channel's own median. |
-| `/yt-retention` | Your retention export read properly: hook leak, the cliffs, the slide, and what to change. |
-| `/yt-shorts` | The Shorts already inside a long video, with a new first line written for each. |
-| `/yt-seo` | The description, the tags that are worth having, and the three queries this should win. |
-| `/yt-chapters` | Chapters from a transcript, validated against YouTube's own rules so they render. |
-| `/yt-audit` | The whole channel, ending in ONE fix rather than twenty. |
+| `/yt-script` | Od ideje pravi scenario. Nudi pet uvoda na osnovu [21 formule](skills/yt-script/hooks.json), ocenjuje ih, a zatim piše tekst za izgovaranje i označava mesta koja zadržavaju pažnju. |
+| `/yt-package` | Proverava naslov i sličicu kao par: da li će naslov biti odsečen, da li se poruka ponavlja i da li je neodređena. |
+| `/yt-edit` | Od transkripta pravi spisak rezova sa vremenskim oznakama: duge pauze, poštapalice i ponovljeni pokušaji. |
+| `/yt-comment` | Razvrstava komentare u četiri grupe, piše odgovore tvojim rečima i predlaže koji komentar da zakačiš. |
+| `/yt-plan` | Pravi plan za vreme koje stvarno imaš ove nedelje: jedan glavni video, jedan manje zahtevan i tri klipa za Shorts. |
+| `/yt-viral` | Otkriva šta prolazi u tvojoj niši i rangira videe prema tome koliko puta premašuju medijanu pregleda sopstvenog kanala. |
+| `/yt-retention` | Tumači podatke o zadržavanju publike: koliko gledalaca ode tokom uvoda, gde nastaju nagli padovi, gde je pad postepen i šta da promeniš. |
+| `/yt-shorts` | U dugom videu pronalazi delove za Shorts i za svaki piše novu prvu rečenicu. |
+| `/yt-seo` | Piše opis, bira oznake koje vredi dodati i navodi tri upita za koja video treba dobro da se rangira u pretrazi. |
+| `/yt-chapters` | Pravi poglavlja od transkripta i proverava da li ispunjavaju pravila YouTube-a kako bi se pravilno prikazala. |
+| `/yt-audit` | Pregleda ceo kanal i na kraju predlaže JEDNU promenu, a ne dvadeset. |
 
-## The six tools
+## Šest alata
 
-Every one of these runs on a clean Python 3 with no dependencies. They are the reason the skills are
-not just prompts.
+Za sve alate dovoljan je Python 3, bez dodatnih paketa. Zbog njih veštine mogu više od samih tekstualnih uputstava.
 
 ```bash
-python3 skills/yt-script/hookscore.py --hook "one line"        # 5-property hook panel
-python3 skills/yt-package/title.py --title "..." --thumb "..." # title + thumbnail linter
-python3 skills/yt-edit/deadair.py transcript.srt               # edit decision list
-python3 skills/yt-chapters/chapters.py transcript.srt          # validated chapters
-python3 skills/yt-retention/retention.py retention.csv         # where they left, and why
-python3 skills/yt-viral/swipe.py collected.json --min 2.0      # outliers by own-channel multiple
+python3 skills/yt-script/hookscore.py --hook "Zašto je treći snimak uspeo?"  # ocena uvoda po pet kriterijuma
+python3 skills/yt-package/title.py --title "..." --thumb "..." # zajednička provera naslova i sličice
+python3 skills/yt-edit/deadair.py transcript.srt               # spisak rezova za montažu
+python3 skills/yt-chapters/chapters.py transcript.srt          # poglavlja proverena prema pravilima
+python3 skills/yt-retention/retention.py retention.csv         # gde su gledaoci otišli i zašto
+python3 skills/yt-viral/swipe.py collected.json --min 2.0      # videi rangirani prema učinku na sopstvenom kanalu
 ```
 
-## The fine print
+## Šta treba da znaš
 
-The part most packs leave out.
+Ovo većina paketa prećuti.
 
-**It does not publish.** YouTube's Data API would allow it with your own OAuth, which makes this
-pack different from the LinkedIn and Instagram ones, where posting is not available at all. It is
-still not built here: every skill ends in a block you copy and a question — ship it, or change it?
-Anything that claims to run your channel unattended should be read with that distinction in mind.
+**Paket ništa ne objavljuje.** YouTube Data API bi uz tvoje OAuth ovlašćenje dozvolio objavljivanje. Po tome se ovaj paket razlikuje od paketa za LinkedIn i Instagram, gde objavljivanje uopšte nije dostupno. Ipak, ovde ta mogućnost nije ugrađena. Svaka veština na kraju daje tekst koji možeš da kopiraš i pita: „Objavljuješ ili menjaš?“ Imaj to na umu kad neko tvrdi da može da ti vodi kanal bez tvog učešća.
 
-**`hookscore.py` is a heuristic, not a predictor.** The panel was built and calibrated against 74
-real short-form hooks (the first 15 seconds of auto-captions, top-8 and bottom-8 by views across
-five channels). It separates deliberately bad hooks from real ones well. It separates a given
-creator's hits from their own misses barely at all. A low score is a reason to look again; a high
-score is not a promise.
+**`hookscore.py` daje okvirnu ocenu, ne prognozu.** Kriterijumi su razvijeni i podešeni na osnovu 74 stvarna uvoda iz kratkih videa. Analizirano je prvih 15 sekundi automatskih titlova, uz izbor po osam najgledanijih i najslabije gledanih videa na pet kanala. Alat dobro razlikuje namerno loše uvode od stvarnih. Međutim, gotovo da ne razlikuje uspešne videe nekog autora od njegovih neuspešnih videa. Niska ocena je razlog da ponovo pogledaš uvod; visoka ocena nije obećanje uspeha.
 
-**The formula classifier is about the words, not the result.** When `/yt-viral` says a title used
-The Statistic, that is a judgement about the title you can see, not a claim about why the video got
-its views.
+**Formula opisuje reči, a ne rezultat.** Kad `/yt-viral` prepozna statistiku kao formulu naslova, to opisuje ono što piše u naslovu. Ne objašnjava zašto je video dobio toliko pregleda.
 
-**`/yt-viral` reads, it does not scrape.** Public listings only. It never logs in as you and never
-touches your credentials.
+**`/yt-viral` čita javne liste videa, ali ne prikuplja podatke automatskim preuzimanjem sadržaja stranica.** Nikada se ne prijavljuje na tvoj nalog niti koristi tvoje podatke za prijavu.
 
-**Tags barely matter** and this pack says so instead of selling you a tag generator.
+**Oznake imaju vrlo mali uticaj.** Paket to otvoreno kaže umesto da ti prodaje generator oznaka.
 
-**Nothing invents a number.** If a skill wants a figure it does not have, it asks you for it or
-writes the line without it.
+**Nijedna veština ne izmišlja brojke.** Ako joj nedostaje podatak, traži ga od tebe ili napiše rečenicu bez njega.
 
-## Licence
+## Licenca
 
-MIT. Use it, change it, ship it.
+[MIT](LICENSE) · [Nezvaničan prevod licence na srpski](LICENSE.sr-Latn.md). Koristi, menjaj i distribuiraj.

@@ -1,10 +1,10 @@
 {
   "name": "youtube-agent",
-  "description": "Eleven Claude skills that run a YouTube channel: scripts off 21 hook formulas with a scored hook, title and thumbnail linted as one pairing, an edit decision list from your transcript, a retention reader that finds the exact moments people leave, a Shorts cutter, chapters, search, comments, the weekly plan, a channel audit, and a virality engine that ranks your niche by outlier multiple rather than by channel size.",
+  "description": "Jedanaest veština za vođenje YouTube kanala uz Claude: pisanje scenarija uz 21 formulu za uvod i ocenjivanje predloženih uvoda, zajednička provera naslova i sličice, spisak rezova na osnovu transkripta, analiza zadržavanja publike koja otkriva tačne trenutke kada gledaoci odlaze, izdvajanje klipova za Shorts, poglavlja, pretraga, komentari, nedeljni plan, pregled kanala i rangiranje videa u tvojoj niši prema tome koliko premašuju uobičajeni broj pregleda svog kanala, a ne prema veličini kanala.",
   "version": "1.0.0",
   "author": { "name": "Jake Schincariol", "url": "https://opusjake.ai" },
-  "homepage": "https://github.com/Jakeschincariol/youtube-agent-skill",
-  "repository": "https://github.com/Jakeschincariol/youtube-agent-skill",
+  "homepage": "https://github.com/deskomor/youtube-agent-skill-sr",
+  "repository": "https://github.com/deskomor/youtube-agent-skill-sr",
   "license": "MIT",
-  "keywords": ["youtube", "shorts", "retention", "thumbnails", "titles", "content", "video", "seo"]
+  "keywords": ["youtube", "shorts", "retention", "thumbnails", "titles", "content", "video", "seo", "zadržavanje publike", "sličice", "naslovi", "sadržaj"]
 }

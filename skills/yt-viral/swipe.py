@@ -1,30 +1,39 @@
 #!/usr/bin/env python3
-"""swipe.py - rank collected videos by how far each beat its OWN channel, then name the formula.
+"""swipe.py - rangiraj prikupljene videe prema tome koliko je svaki nadmašio SVOJ kanal, pa imenuj formulu.
 
     python3 swipe.py collected.json
     python3 swipe.py collected.json --min 2.0 --json
 
-Input is a list you collected - one object per video:
+Ulaz je spisak koji si prikupio - jedan objekat po videu:
 
-    [{"channel":"Some Channel","title":"...","views":412000,"url":"...","duration":613}, ...]
+    [{"channel":"Neki kanal","title":"...","views":412000,"url":"...","duration":613}, ...]
 
-Raw view counts rank channel size, not ideas. A 400k video on a 2M-subscriber channel is a normal
-Tuesday; a 400k video on a channel whose median is 30k is the thing worth studying. So every video
-is scored as a MULTIPLE OF ITS OWN CHANNEL'S MEDIAN, which needs at least four videos per channel
-to mean anything - the tool says so rather than quietly ranking on noise.
+Sirov broj pregleda rangira veličinu kanala, ne ideje. Video sa 400 hiljada pregleda na kanalu sa
+dva miliona pratilaca je običan utorak; video sa 400 hiljada pregleda na kanalu čija je medijana
+30 hiljada vredi proučiti. Zato se svaki video ocenjuje kao UMNOŽAK MEDIJANE SOPSTVENOG KANALA.
+Za smislen rezultat potrebna su najmanje četiri videa po kanalu - alat to kaže umesto da neprimetno
+rangira na osnovu šuma.
 
-The formula comes from skills/yt-script/hooks.json, matched against the TITLE. It is a judgement
-about the words on screen, not a claim about why the video worked.
+Formula dolazi iz skills/yt-script/hooks.json i uparuje se sa NASLOVOM. To je procena reči na
+ekranu, a ne tvrdnja o tome zašto je video uspeo.
 """
 import json, os, re, statistics, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FORMULAS = json.load(open(os.path.join(HERE, "..", "yt-script", "hooks.json")))["hooks"]
+FORMULA_BY_NAME = {f["name"]: f for f in FORMULAS}
+
+def display_formula(name):
+    if name == "Unclassified":
+        return "Neklasifikovano"
+    return FORMULA_BY_NAME.get(name, {}).get("name_sr", name)
 
 def classify(title):
     scored = []
     for f in FORMULAS:
+        # Zajednički obrasci obuhvataju i univerzalne signale poput brojeva i upitnika.
         n = sum(1 for p in f["match"] if re.search(p, title, re.I))
+        n += sum(1 for p in f.get("match_sr", []) if re.search(p, title, re.I))
         if n: scored.append((n, f["name"]))
     scored.sort(reverse=True)
     return scored[0][1] if scored else "Unclassified"
@@ -54,20 +63,20 @@ def main():
     out = [r for r in out if r["multiple"] >= lo]
     out.sort(key=lambda r: -r["multiple"])
     if as_json: print(json.dumps({"outliers": out, "skipped_thin_channels": thin}, indent=1)); return
-    print(f"\n  {len(rows)} videos across {len(by)} channels, outliers at {lo}x or better\n")
+    print(f"\n  broj videa: {len(rows)} | broj kanala: {len(by)} | izdvojeni rezultati od {lo}x ili više\n")
     for r in out[:25]:
-        print(f"    {r['multiple']:5.2f}x  {r['views']:>9,}  vs {r['median']:>9,} median   {r['channel'][:22]:<22} {r['title'][:52]}")
-        print(f"            {r['formula']}")
-    if not out: print("    nothing cleared the threshold - collect more per channel or lower --min")
+        print(f"    {r['multiple']:5.2f}x  {r['views']:>9,}  prema medijani {r['median']:>9,}   {r['channel'][:22]:<22} {r['title'][:52]}")
+        print(f"            {display_formula(r['formula'])}")
+    if not out: print("    ništa nije prešlo prag - prikupi više videa po kanalu ili smanji --min")
     if thin:
-        print(f"\n  skipped {len(thin)} channel(s) with under 4 videos collected - a median off one or")
-        print( "  two videos is not a median: " + ", ".join(f"{c} ({n})" for c, n in thin[:6]))
+        print(f"\n  kanali preskočeni zbog manje od 4 prikupljena videa: {len(thin)} - medijana od jednog ili")
+        print( "  dva videa nije medijana: " + ", ".join(f"{c} ({n})" for c, n in thin[:6]))
     counts = {}
     for r in out: counts[r["formula"]] = counts.get(r["formula"], 0) + 1
     if counts:
-        print("\n  formulas among the outliers")
+        print("\n  formule među izdvojenim rezultatima")
         for f, n in sorted(counts.items(), key=lambda x: -x[1]):
-            print(f"    {n:2d}x  {f}")
+            print(f"    {n:2d}x  {display_formula(f)}")
     print()
 
 if __name__ == "__main__":

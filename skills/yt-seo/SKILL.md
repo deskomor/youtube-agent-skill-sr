@@ -1,47 +1,48 @@
 ---
 name: yt-seo
 description: >-
-  Write the description, tags and search-facing text for a YouTube video,
-  aimed at the query a real person types. Use for "write my description",
-  "tags", "SEO", "help this video get found", "nobody is finding this".
+  Napiši opis, tagove i tekst za pretragu YouTube videa, usmeren na upit koji
+  stvarna osoba kuca. Koristi za „write my description“ / „napiši mi opis“,
+  „tags“ / „tagovi“, „SEO“, „help this video get found“ / „pomozi ljudima da
+  nađu ovaj video“ ili „nobody is finding this“ / „niko ne može da pronađe ovaj video“.
 ---
 
 # yt-seo
 
-Search is a smaller lever than packaging and a bigger one than people think for evergreen videos.
-For a video aimed at the subscriber feed, say so and spend the effort on `/yt-package` instead.
+Pretraga je manja poluga od pakovanja videa, ali za videe koji dugo ostaju aktuelni važnija je nego
+što ljudi misle. Ako je video namenjen fidu pretplatnika, reci to i uloži trud u `/yt-package`.
 
-## Before you write
+## Pre nego što počneš da pišeš
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+1. Pročitaj `~/.claude/youtube/voice.md` ako postoji. To je profil korisnikovog glasa: kako govori
+   pred kamerom, koje reči nikad ne koristi, kome se obraća i šta neće tvrditi. Ako fajl ne
+   postoji, traži **tri njegova videa**, pročitaj ih ili napravi transkript, zaključi kakav mu je glas
+   i napiši fajl. Skripta napisana pogrešnim glasom gora je nego da skripte nema, jer mora da je
+   izgovori naglas.
+2. Nikad ne izmišljaj broj, rezultat ili izvor. Ako bi neki podatak pojačao tekst, a nemaš ga,
+   traži ga ili napiši rečenicu bez njega.
 
-## The description
+## Opis
 
-- **The first two lines are the only ones anyone reads.** They show above "...more" and they are
-  the search snippet. Say what the video gives them, in the words they would have typed.
-- Then the link or the resource, if there is one, so it is above the fold.
-- Then chapters (`/yt-chapters` writes them).
-- Then the long version: what is covered, who it is for, what it assumes.
+- **Prva dva reda su jedina koja iko pročita.** Prikazuju se iznad „...još“ i čine isečak u
+  rezultatima pretrage. Reci šta gledalac dobija od videa, rečima koje bi ukucao u pretragu.
+- Zatim stavi link ili resurs, ako postoji, da se vidi bez otvaranja celog opisa.
+- Zatim poglavlja (piše ih `/yt-chapters`).
+- Zatim dužu verziju: šta video obuhvata, kome je namenjen i koje predznanje podrazumeva.
 
-## Tags, honestly
+## Iskreno o tagovima
 
-Tags are a weak signal and YouTube has said so. Use them for disambiguation - spellings, the tool
-names, the abbreviations people actually type - and stop. Fifteen is plenty. A wall of tags is not
-a strategy and stuffing unrelated ones is against the terms.
+Tagovi su slab signal i YouTube je to javno rekao. Koristi ih za razjašnjavanje — varijante pisanja,
+nazive alata i skraćenice koje ljudi zaista kucaju — i tu stani. Petnaest je sasvim dovoljno. Zid
+tagova nije strategija, a trpanje nepovezanih tagova krši uslove korišćenja.
 
-## The query test
+## Provera upita
 
-Before handing anything over, write the three search queries this video should win, and check the
-title and first two description lines contain the words in those queries. If they do not, the
-problem is the title, not the description.
+Pre nego što predaš bilo šta, napiši tri upita za pretragu na kojima ovaj video treba da pobedi i
+proveri da li naslov i prva dva reda opisa sadrže reči iz tih upita. Ako ih ne sadrže, problem je u
+naslovu, a ne u opisu.
 
-## The gate
+## Završna provera
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Ovde se ništa ne objavljuje. Ova veština piše, a ti objavljuješ. Svaki rezultat se završava blokom
+koji korisnik kopira, a poslednji red svakog pokretanja je pitanje: **objavljuješ ili menjaš?**

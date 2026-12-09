@@ -1,49 +1,50 @@
 ---
 name: yt-package
 description: >-
-  Write and lint the title and thumbnail for a YouTube video as one pairing,
-  checking truncation, duplication and vagueness before publish. Use for
-  "title ideas", "what should I call this", "thumbnail text", "my CTR is
-  bad", packaging, or any request to rename or repackage an existing video.
+  Napiši i proveri naslov i sličicu za YouTube video kao jednu celinu. Pre
+  objave proveri skraćivanje, ponavljanje i neodređenost. Koristi za „predloge
+  naslova“, „kako da nazovem ovo“, „tekst na sličici“, „CTR mi je loš“,
+  pakovanje videa ili svaki zahtev za preimenovanje ili prepakivanje postojećeg videa.
+  Primeri na engleskom: „title ideas“, „what should I call this“, „thumbnail text“, „my CTR is bad“.
 ---
 
 # yt-package
 
-The title and the thumbnail are ONE unit. Writing them separately is why most packaging fails: the
-thumbnail repeats the title, and half the click surface says the same thing twice.
+Naslov i sličica su JEDNA celina. Kada ih pišeš odvojeno, pakovanje često ne uspe: sličica ponovi
+naslov, pa polovina prostora koji treba da privuče klik govori istu stvar dva puta.
 
 ```bash
-python3 title.py --title "..." --thumb "AI RAN IT"
-python3 title.py titles.txt            # one per line, ranked
+python3 title.py --title "..." --thumb "AI JE URADIO"
+python3 title.py titles.txt            # jedan naslov po redu, rangirano
 ```
 
-## Before you write
+## Pre nego što počneš da pišeš
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+1. Pročitaj `~/.claude/youtube/voice.md` ako postoji. To je korisnikov profil glasa: kako govori
+   pred kamerom, koje reči nikada ne koristi, kome se obraća i šta neće da tvrdi. Ako fajl ne
+   postoji, traži **tri njegova videa**, pročitaj ih ili transkribuj, zaključi kakav mu je glas i
+   napravi fajl. Scenario napisan pogrešnim glasom gori je nego nikakav, jer korisnik mora da ga
+   izgovori naglas.
+2. Nikada ne izmišljaj broj, rezultat ili izvor. Ako bi neki podatak pojačao tekst, a nemaš ga,
+   traži ga ili napiši rečenicu bez njega.
 
-## Rules the tool enforces, and why
+## Pravila koja alat primenjuje i zašto
 
-- **60 characters** is where desktop search truncates, **40** is a mobile home feed. Both are
-  reported because they fail differently: a desktop cut loses the tail, a mobile cut can lose the
-  subject.
-- **The thumbnail must not repeat the title.** Different words, same promise.
-- **Three words maximum on the thumbnail.** At feed size a fourth word is a grey smear.
-- **A number, a name or a date** beats every adjective available to you.
-- **Two all-caps words is the ceiling** before a title reads as spam.
+- **60 znakova** je granica oko koje desktop pretraga skraćuje naslov, a **40** je granica na
+  početnom prikazu mobilne aplikacije. Alat prijavljuje obe jer greške nisu iste: desktop rez gubi
+  kraj, a mobilni rez može da izgubi temu.
+- **Sličica ne sme da ponavlja naslov.** Druge reči, isto obećanje.
+- **Najviše tri reči na sličici.** Pri veličini u prikazu četvrta reč postaje siva mrlja.
+- **Broj, ime ili datum** vrede više od svakog prideva koji možeš da smisliš.
+- **Dve reči velikim slovima su granica** posle koje naslov deluje kao spam.
 
-## Write ten, keep two
+## Napiši deset, zadrži dva
 
-Generate ten titles, run them all through `title.py`, show the user the top three with their scores
-and the specific issue on each. For the winner, write the thumbnail brief: the expression, the
-framing, the three words, and what the background has to do to hold contrast at feed size.
+Napravi deset naslova, provuci ih kroz `title.py` i prikaži korisniku najbolja tri sa ocenama i
+konkretnim problemom svakog od njih. Za pobednika napiši brif za sličicu: izraz lica, kadar, tri
+reči i šta pozadina mora da uradi kako bi zadržala kontrast pri veličini u prikazu.
 
-## The gate
+## Završna provera
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Ovde se ništa ne objavljuje. Ova veština piše, a ti objavljuješ. Svaki rezultat se završava blokom
+koji korisnik kopira, a poslednja rečenica svakog pokretanja glasi: **objavljuješ ili menjaš?**

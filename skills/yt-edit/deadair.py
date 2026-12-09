@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
-"""deadair.py - an edit decision list from a timestamped transcript.
+"""deadair.py — lista odluka za montažu iz transkripta sa vremenskim oznakama.
 
-    python3 deadair.py transcript.srt            # or .vtt, or whisper .json
+    python3 deadair.py transcript.srt            # ili .vtt, ili whisper .json
     python3 deadair.py transcript.srt --floor 0.35 --json
 
-Finds three things and prints the cuts as a list you can act on, newest problem first:
-  DEAD    gaps between spoken cues longer than the floor
-  FILLER  cues that are only filler ("um", "so yeah", "basically")
-  REPEAT  a sentence restarted - the second take of the same opening
+Pronalazi tri vrste problema i ispisuje rezove kao listu koju možeš da primeniš, najnoviji problem prvi:
+  DEAD    praznine između izgovorenih delova koje su duže od praga
+  FILLER  delovi koji sadrže samo poštapalice ("hm", "pa da", "uglavnom")
+  REPEAT  rečenica započeta ispočetka — drugi pokušaj istog početka
 
-WHAT IT DOES NOT DO. It does not cut the file. It prints an EDL, the total it would remove, and the
-runtime you would land on, and you apply it in whatever editor you use. Nothing here touches media.
+ŠTA NE RADI. Ne seče datoteku. Ispisuje EDL, ukupno trajanje rezova i krajnje trajanje,
+a ti rezove primenjuješ u programu za montažu koji koristiš. Ovde ništa ne menja medijsku datoteku.
 """
 import json, os, re, sys
 
 FILLER_ONLY = re.compile(r"^[\s,.-]*((um+|uh+|er+|ah+|so|okay|ok|right|yeah|like|anyway|basically|"
                          r"actually|you know|i mean|let me see|hold on)[\s,.-]*)+$", re.I)
+SERBIAN_FILLER_ONLY = re.compile(
+    r"^[\s,.-]*(?:(?:hm+|ovaj|dobro|u redu|pa da|kao|uglavnom|zapravo|znaš|znas|mislim|"
+    r"da vidim|čekaj|cekaj)(?:[\s,.-]+|$))+$", re.I)
+
+def is_filler(text):
+    return bool(FILLER_ONLY.match(text) or SERBIAN_FILLER_ONLY.match(text))
 
 def parse_ts(s):
     s = s.strip().replace(",", ".")
@@ -38,7 +44,7 @@ def load(path):
             cur[2].append(line.strip())
     return [(a, b, " ".join(t)) for a, b, t in cues if t]
 
-def norm(t): return re.sub(r"[^a-z ]", "", t.lower()).split()
+def norm(t): return re.sub(r"[^a-zčćžšđ ]", "", t.lower()).split()
 
 def main():
     a = sys.argv[1:]
@@ -47,40 +53,41 @@ def main():
     a = [x for x in a if not x.startswith("--") and not re.match(r"^[\d.]+$", x)]
     if not a or not os.path.exists(a[0]): print(__doc__); sys.exit(1)
     cues = load(a[0])
-    if not cues: print("no cues found - is this an srt, vtt or whisper json?"); sys.exit(1)
+    if not cues: print("nema pronađenih delova — da li je ovo srt, vtt ili whisper json?"); sys.exit(1)
     dur = cues[-1][1]
     cuts = []
     for i, (s, e, t) in enumerate(cues):
-        if FILLER_ONLY.match(t):
+        if is_filler(t):
             cuts.append({"kind": "FILLER", "start": s, "end": e, "why": t.strip()[:48]})
         if i:
             gap = s - cues[i - 1][1]
             if gap > floor:
                 keep = floor / 2
                 cuts.append({"kind": "DEAD", "start": round(cues[i - 1][1] + keep, 3),
-                             "end": round(s - keep, 3), "why": f"{gap:.2f}s gap"})
-        # A restart is compared against the last cue that was actually SPEECH. Comparing against
-        # the literal previous cue misses every retake with an "um" between the two attempts, which
-        # is most of them.
-        if t.strip() and not FILLER_ONLY.match(t):
+                             "end": round(s - keep, 3), "why": f"pauza od {gap:.2f}s"})
+        # Ponovni početak se poredi sa poslednjim delom koji je zaista GOVOR. Poređenje sa doslovno
+        # prethodnim delom propušta ponovljena snimanja u kojima se između pokušaja nalazi "hm",
+        # a takvih je najviše.
+        if t.strip() and not is_filler(t):
             j = i - 1
-            while j >= 0 and (FILLER_ONLY.match(cues[j][2]) or not cues[j][2].strip()): j -= 1
+            while j >= 0 and (is_filler(cues[j][2]) or not cues[j][2].strip()): j -= 1
             if j >= 0:
                 a1, b1 = norm(cues[j][2])[:5], norm(t)[:5]
                 if len(a1) >= 3 and a1 == b1:
                     cuts.append({"kind": "REPEAT", "start": cues[j][0], "end": cues[j][1],
-                                 "why": f'restart of "{" ".join(a1)}"'})
+                                 "why": f'ponovni početak „{" ".join(a1)}“'})
     cuts = [c for c in cuts if c["end"] > c["start"]]
     cuts.sort(key=lambda c: c["start"])
     removed = sum(c["end"] - c["start"] for c in cuts)
     if as_json:
         print(json.dumps({"source": a[0], "duration": dur, "cuts": cuts,
                           "removed": round(removed, 3), "out": round(dur - removed, 3)}, indent=1)); return
-    print(f"\n  {a[0]}   {dur:.2f}s in, {len(cues)} cues, dead-air floor {floor}s\n")
+    print(f"\n  {a[0]}   ulaz {dur:.2f}s, {len(cues)} delova, prag praznine {floor}s\n")
+    oznake = {"DEAD": "PAUZA", "FILLER": "POŠTAPALICA", "REPEAT": "PONAVLJANJE"}
     for c in cuts:
-        print(f"    {c['kind']:<7} {c['start']:8.2f} -> {c['end']:8.2f}   {c['end']-c['start']:5.2f}s   {c['why']}")
-    print(f"\n  {len(cuts)} cuts, {removed:.2f}s removed, {dur - removed:.2f}s out "
-          f"({removed / dur * 100:.1f}% shorter)\n")
+        print(f"    {oznake[c['kind']]:<11} {c['start']:8.2f} -> {c['end']:8.2f}   {c['end']-c['start']:5.2f}s   {c['why']}")
+    print(f"\n  {len(cuts)} rezova, uklonjeno {removed:.2f}s, izlaz {dur - removed:.2f}s "
+          f"({removed / dur * 100:.1f}% kraće)\n")
 
 if __name__ == "__main__":
     main()

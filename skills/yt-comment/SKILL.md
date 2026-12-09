@@ -1,51 +1,54 @@
 ---
 name: yt-comment
 description: >-
-  Draft replies to YouTube comments in the creator's voice, triaged by which
-  ones are worth answering. Use for "reply to my comments", "handle the
-  comment section", "someone asked X", or a pasted comment thread.
+  Sastavi odgovore na YouTube komentare glasom autora i razvrstaj komentare
+  prema tome na koje vredi odgovoriti. Koristi za „reply to my comments“ /
+  „odgovori na moje komentare“, „handle the comment section“ / „sredi odeljak
+  za komentare“, „someone asked X“ / „neko je pitao X“ ili nalepljenu prepisku.
 ---
 
 # yt-comment
 
-The comment section is a retention surface, not a chore. Replies in the first few hours are what
-decide whether a thread becomes a conversation other people read.
+Odeljak za komentare je mesto za zadržavanje publike, a ne obaveza. Odgovori u prvih nekoliko sati
+odlučuju da li će prepiska prerasti u razgovor koji čitaju i drugi ljudi.
 
-## Before you write
+## Pre nego što počneš da pišeš
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+1. Pročitaj `~/.claude/youtube/voice.md` ako postoji. To je profil korisnikovog glasa: kako govori
+   pred kamerom, koje reči nikad ne koristi, kome se obraća i šta neće tvrditi. Ako fajl ne
+   postoji, traži **tri njegova videa**, pročitaj ih ili napravi transkript, zaključi kakav mu je glas
+   i napiši fajl. Skripta napisana pogrešnim glasom gora je nego da skripte nema, jer mora da je
+   izgovori naglas.
+2. Nikad ne izmišljaj broj, rezultat ili izvor. Ako bi neki podatak pojačao tekst, a nemaš ga,
+   traži ga ili napiši rečenicu bez njega.
 
-## Triage first, always
+## Uvek prvo razvrstaj
 
-Sort what the user pastes into four piles and say how many are in each before writing anything:
+Razvrstaj ono što korisnik nalepi u četiri grupe i reci koliko komentara ima u svakoj pre nego što
+napišeš bilo šta:
 
-1. **Questions** - answer them. These are your next video's topics, so note the repeats.
-2. **Corrections** - if they are right, say so plainly and thank them. Never argue a fact you
-   cannot check.
-3. **Praise** - reply to a few, briefly, with something specific from their comment. A wall of
-   identical "thank you!" replies reads as automated because it is.
-4. **Bait** - do not reply. Say so and move on. Never write a comeback, however deserved.
+1. **Pitanja** — odgovori na njih. To su teme za sledeći video, zato zabeleži pitanja koja se ponavljaju.
+2. **Ispravke** — ako su tačne, reci to jasno i zahvali se. Nikad se ne raspravljaj o činjenici koju
+   ne možeš da proveriš.
+3. **Pohvale** — kratko odgovori na nekoliko njih i pomeni nešto konkretno iz komentara. Niz
+   identičnih odgovora „hvala!“ deluje automatizovano zato što i jeste.
+4. **Provokacije** — ne odgovaraj. Reci to i nastavi dalje. Nikad ne piši zajedljiv odgovor, koliko
+   god da je zaslužen.
 
-## Writing the reply
+## Pisanje odgovora
 
-- Under 30 words. A long reply in a comment thread is a blog post nobody asked for.
-- Answer the actual question in the first sentence.
-- One question back, only when it is real.
-- No emoji unless the user's own replies use them. Check their voice file.
-- Never promise a video you have not agreed to make.
+- Manje od 30 reči. Dugačak odgovor u prepisci ispod videa je blog koji niko nije tražio.
+- Odgovori na stvarno pitanje u prvoj rečenici.
+- Postavi jedno uzvratno pitanje samo kada te to zaista zanima.
+- Bez emodžija, osim ako ih korisnik koristi u svojim odgovorima. Proveri njegov profil glasa.
+- Nikad ne obećavaj video za koji se nisi dogovorio da ćeš ga napraviti.
 
-## The heart and the pin
+## Srce i zakačen komentar
 
-Say which ONE comment to pin and why. Pin the question the most people also have, not the nicest
-one. Heart generously - it costs nothing and it is visible.
+Reci koji JEDAN komentar treba zakačiti i zašto. Zakači pitanje koje muči i najviše drugih ljudi, a ne
+najlepši komentar. Deli srca velikodušno — ništa ne koštaju i svi ih vide.
 
-## The gate
+## Završna provera
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Ovde se ništa ne objavljuje. Ova veština piše, a ti objavljuješ. Svaki rezultat se završava blokom
+koji korisnik kopira, a poslednji red svakog pokretanja je pitanje: **objavljuješ ili menjaš?**

@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""retention.py - read a YouTube Studio audience-retention export and find the leaks.
+"""retention.py - pročitaj izvoz zadržavanja publike iz YouTube Studija i pronađi gubitke.
 
     python3 retention.py retention.csv
-    python3 retention.py retention.csv --transcript transcript.srt   # names what was said at each drop
+    python3 retention.py retention.csv --transcript transcript.srt   # navodi šta je izgovoreno pri svakom padu
     python3 retention.py retention.csv --json
 
-Get the file from Studio: Analytics -> a video -> Engagement -> the audience-retention chart ->
-the download icon -> "Audience retention". Two columns, a position (percent or seconds) and a
-percentage still watching.
+Preuzmi datoteku iz Studija: Analytics -> video -> Engagement -> grafikon zadržavanja publike ->
+ikonica za preuzimanje -> „Audience retention“. Sadrži dve kolone: poziciju (procenat ili sekunde)
+i procenat gledalaca koji još gledaju.
 
-It reports three things, because they are three different problems with three different fixes:
-  HOOK LEAK    what you lost in the first 30 seconds
-  CLIFFS       single steep drops - a specific moment people left at
-  SLIDE        the steady bleed rate across the flat middle
+Alat izveštava o tri stvari jer su to tri različita problema sa tri različita rešenja:
+  GUBITAK NA UVODU   ono što izgubiš u prvih 30 sekundi
+  LITICE              pojedinačni nagli padovi - određeni trenutak kada su ljudi otišli
+  KLIZANJE            stopa postepenog gubitka kroz ravnu sredinu
 
-With --transcript it prints what you were saying at each cliff, which is the only version of this
-report you can act on without scrubbing the video yourself.
+Uz --transcript ispisuje šta si govorio pri svakoj litici. To je jedina verzija ovog izveštaja
+koju možeš odmah da primeniš bez ručnog premotavanja videa.
 """
 import csv, json, os, re, sys
 
@@ -39,14 +39,14 @@ def main():
     files = [x for x in a if not x.startswith("--") and x != tr]
     if not files or not os.path.exists(files[0]): print(__doc__); sys.exit(1)
     rows = load_csv(files[0])
-    if len(rows) < 8: print("could not read at least 8 data points from that csv"); sys.exit(1)
+    if len(rows) < 8: print("nisam uspeo da pročitam najmanje 8 tačaka podataka iz tog CSV-a"); sys.exit(1)
     xs = [r[0] for r in rows]; ys = [r[1] for r in rows]
     pct_axis = max(xs) <= 100.5
     dur = None
     if "--duration" in a: dur = float(a[a.index("--duration") + 1])
     def at(x): return (x / 100.0 * dur) if (pct_axis and dur) else x
     start = ys[0] or 100.0
-    # HOOK: the first 30 seconds, or the first 10% when the axis is a percentage and we have no duration
+    # UVOD: prvih 30 sekundi ili prvih 10% kada je osa procentualna, a trajanje nije dato
     cutoff = 30.0 if not pct_axis else (30.0 / dur * 100 if dur else 10.0)
     hook_end = min((y for x, y in rows if x <= cutoff), default=start)
     hook_leak = start - hook_end
@@ -74,17 +74,17 @@ def main():
     out = {"points": len(rows), "start": start, "hook_leak": round(hook_leak, 2),
            "end": ys[-1], "cliffs": cliffs, "slide_per_unit": round(slide, 3), "said": said}
     if as_json: print(json.dumps(out, indent=1)); return
-    print(f"\n  {files[0]}   {len(rows)} points   {ys[0]:.1f}% -> {ys[-1]:.1f}%\n")
-    verdict = "healthy" if hook_leak < 25 else "leaking" if hook_leak < 40 else "severe"
-    print(f"  HOOK LEAK   {hook_leak:.1f}% lost in the opening   [{verdict}]")
-    print(f"              under 25 is healthy for this length. Fix the first line before anything else.\n")
-    print("  CLIFFS      the moments people actually left")
+    print(f"\n  {files[0]}   broj tačaka: {len(rows)}   {ys[0]:.1f}% -> {ys[-1]:.1f}%\n")
+    verdict = "zdravo" if hook_leak < 25 else "gubi gledaoce" if hook_leak < 40 else "ozbiljno"
+    print(f"  GUBITAK NA UVODU   {hook_leak:.1f}% izgubljeno na početku   [{verdict}]")
+    print(f"                    manje od 25 je zdravo za ovu dužinu. Pre svega popravi prvu rečenicu.\n")
+    print("  LITICE      trenuci kada su ljudi zaista otišli")
     for c in cliffs:
         where = f"{c['at_seconds']:.0f}s" if c["at_seconds"] is not None else f"{c['from']}"
-        print(f"    -{c['lost']:5.1f}%  at {where:>8}" + (f"   \"{said.get(str(c['from']),'')}\"" if said else ""))
-    if not cliffs: print("    none steeper than 0.8% - the loss is all slide, not moments")
-    print(f"\n  SLIDE       {slide:.3f}% per unit across the middle")
-    print( "              a flat slide is pacing, not content. Cut the middle, do not rewrite it.\n")
+        print(f"    -{c['lost']:5.1f}%  na {where:>8}" + (f"   \"{said.get(str(c['from']),'')}\"" if said else ""))
+    if not cliffs: print("    nema pada strmijeg od 0,8% - sav gubitak je klizanje, a ne pojedinačni trenuci")
+    print(f"\n  KLIZANJE    {slide:.3f}% po jedinici kroz sredinu")
+    print( "              ravnomerno klizanje je problem tempa, ne sadržaja. Skrati sredinu, ne prepisuj je.\n")
 
 if __name__ == "__main__":
     main()

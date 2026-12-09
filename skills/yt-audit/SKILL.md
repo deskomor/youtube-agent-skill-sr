@@ -1,48 +1,50 @@
 ---
 name: yt-audit
 description: >-
-  Audit a YouTube channel end to end - packaging, consistency, the first
-  fifteen seconds, and what to fix first. Use for "audit my channel", "why
-  isn't my channel growing", "review my videos", or a pasted channel URL.
+  Analiziraj YouTube kanal od početka do kraja — pakovanje videa, doslednost,
+  prvih petnaest sekundi i šta prvo treba popraviti. Koristi za „audit my
+  channel“ / „analiziraj moj kanal“, „why isn't my channel growing“ / „zašto
+  moj kanal ne raste“, „review my videos“ / „pregledaj moje videe“ ili nalepljen
+  URL kanala.
 ---
 
 # yt-audit
 
-An audit that lists twenty problems is a way of avoiding the one that matters. This ends in ONE fix.
+Analiza koja nabraja dvadeset problema samo je način da izbegneš onaj koji je važan. Ova analiza se završava JEDNOM ispravkom.
 
-## Before you write
+## Pre nego što počneš da pišeš
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+1. Pročitaj `~/.claude/youtube/voice.md` ako postoji. To je profil korisnikovog glasa: kako govori
+   pred kamerom, koje reči nikad ne koristi, kome se obraća i šta neće tvrditi. Ako fajl ne
+   postoji, traži **tri njegova videa**, pročitaj ih ili napravi transkript, zaključi kakav mu je glas
+   i napiši fajl. Skripta napisana pogrešnim glasom gora je nego da skripte nema, jer mora da je
+   izgovori naglas.
+2. Nikad ne izmišljaj broj, rezultat ili izvor. Ako bi neki podatak pojačao tekst, a nemaš ga,
+   traži ga ili napiši rečenicu bez njega.
 
-## What to look at, in this order
+## Šta da pregledaš, ovim redom
 
-1. **The last ten titles, as a set.** Read them as a list, the way the channel page shows them. Do
-   they promise different things? Run them through `../yt-package/title.py`. A channel where every
-   title is the same shape has a format problem, not a title problem.
-2. **The thumbnails, at feed size.** Shrink them. What survives? If three of them are unreadable at
-   that size, that is the fix and nothing else matters yet.
-3. **The first fifteen seconds of the three most recent.** Transcribe them and score with
-   `../yt-script/hookscore.py`. This is where most channels lose.
-4. **Upload rhythm.** Not frequency - CONSISTENCY. Six videos in one week and then nothing for a
-   month is worse than one a fortnight forever.
-5. **The retention shape**, if they can export it. `/yt-retention`.
+1. **Poslednjih deset naslova kao celinu.** Pročitaj ih kao listu, onako kako ih prikazuje stranica
+   kanala. Da li obećavaju različite stvari? Propusti ih kroz `../yt-package/title.py`. Kanal na kom
+   svaki naslov ima isti oblik nema problem sa naslovima, već sa formatom.
+2. **Sličice u veličini u kojoj se vide u fidu.** Smanji ih. Šta i dalje može da se razazna? Ako su
+   tri od njih nečitljive u toj veličini, to je ono što treba popraviti i ništa drugo još nije važno.
+3. **Prvih petnaest sekundi tri najnovija videa.** Napravi transkript i oceni ih pomoću
+   `../yt-script/hookscore.py`. Tu većina kanala gubi gledaoce.
+4. **Ritam objavljivanja.** Nije važna učestalost, već DOSLEDNOST. Šest videa u jednoj nedelji,
+   pa ništa mesec dana, gore je nego jedan video na svake dve nedelje zauvek.
+5. **Oblik grafikona zadržavanja gledalaca**, ako korisnik može da ga izveze. `/yt-retention`.
 
-## What to hand back
+## Šta da predaš
 
-- The single biggest fix, named, with what to do this week.
-- Three things that are already working, so they do not break them. Be specific; "your energy is
-  good" is not an observation.
-- What NOT to do yet, and why.
+- Jednu najveću ispravku, jasno imenovanu, uz ono što treba uraditi ove nedelje.
+- Tri stvari koje već rade kako treba, da ih korisnik ne pokvari. Budi konkretan; „imaš dobru
+  energiju“ nije zapažanje.
+- Šta još NE treba raditi i zašto.
 
-Never open an audit with praise you do not mean, and never end one with a list of twenty things.
+Nikad ne otvaraj analizu pohvalom koju ne misliš i nikad je ne završavaj listom od dvadeset stavki.
 
-## The gate
+## Završna provera
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Ovde se ništa ne objavljuje. Ova veština piše, a ti objavljuješ. Svaki rezultat se završava blokom
+koji korisnik kopira, a poslednji red svakog pokretanja je pitanje: **objavljuješ ili menjaš?**

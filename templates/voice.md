@@ -1,33 +1,27 @@
 # voice.md
 
-Copy this to `~/.claude/youtube/voice.md` and fill it in. Every skill in this pack reads it. Ten
-minutes here is worth more than any prompt you will ever write, because on YouTube you have to say
-the words out loud and a script in the wrong voice is unreadable on camera.
+Prekopiraj ovaj šablon u `~/.claude/youtube/voice.md` i popuni ga. Svaka veština u paketu čita taj fajl. Deset minuta uloženih ovde vredi više od bilo kog uputstva koje ćeš napisati: na YouTube-u tekst izgovaraš naglas, a scenario koji ne zvuči kao ti ne možeš prirodno da pročitaš pred kamerom.
 
-## Who I am talking to
+## Kome se obraćam
 
-One person. Name them properly - not "creators", but "someone with under a thousand subs who has
-made nine videos and cannot work out why none of them break 400 views".
+Jednoj osobi. Opiši je konkretno. Ne „autorima videa“, nego „nekome ko ima manje od hiljadu pretplatnika, snimio je devet videa i nikako da shvati zašto nijedan nema više od 400 pregleda“.
 
-## How I actually talk
+## Kako zaista govorim
 
-Paste the transcript of your best-performing video here, or three of them. Not what you wish you
-sounded like.
+Ovde nalepi transkript svog najuspešnijeg videa, ili transkripte tri takva videa. Pokaži kako stvarno govoriš, a ne kako bi voleo da zvučiš.
 
-## Words I never use
+## Reči koje nikad ne koristim
 
-The ones that are not mine. Be specific: "unlock", "game-changer", "dive in", "let's get into it".
+One koje ne zvuče kao ja. Navedi tačne izraze: „otključaj potencijal“, „menja pravila igre“, „zaronimo u temu“, „pređimo na stvar“.
 
-## Words I do use
+## Reči koje koristim
 
-Your tics. The phrases that are yours. Keep them.
+Tvoje govorne navike. Izrazi po kojima te ljudi prepoznaju. Zadrži ih.
 
-## What I will not claim
+## Šta neću da tvrdim
 
-Numbers I cannot show, results that are not mine, tools I have not used. Write them down so the
-skills refuse them for you instead of you catching it in the edit.
+Brojke koje ne mogu da potkrepim, rezultati koji nisu moji, alati koje nisam koristio. Zapiši ih kako bi ih veštine izostavile, umesto da ih ti uočiš tek u montaži.
 
-## My format
+## Moj format
 
-Length, how a video opens, whether there is an intro, whether you swear, whether you appear on
-camera, what the desk looks like.
+Koliko video traje, kako počinje, ima li uvodnu špicu, da li psuješ, da li se pojavljuješ pred kamerom i kako izgleda tvoj radni sto.

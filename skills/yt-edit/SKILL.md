@@ -1,39 +1,40 @@
 ---
 name: yt-edit
 description: >-
-  Turn a raw recording's transcript into an edit decision list - dead air,
-  filler cues and retakes, with timecodes. Use for "edit this", "cut the
-  dead space", "tighten this video", "I rambled", or any request to shorten
-  footage from a transcript.
+  Pretvori transkript sirovog snimka u listu odluka za montažu — praznine,
+  poštapalice i ponovljena snimanja, sa vremenskim kodovima. Koristi za „montiraj
+  ovo“, „iseci praznine“, „zategni ovaj video“, „previše sam pričao“ ili
+  bilo koji zahtev da skratiš snimak na osnovu transkripta.
+  Primeri na engleskom: „edit this“, „cut the dead space“, „tighten this video“, „I rambled“.
 ---
 
 # yt-edit
 
-An edit decision list from a timestamped transcript. It prints the cuts. You apply them.
+Lista odluka za montažu iz transkripta sa vremenskim oznakama. Alat ispisuje rezove. Ti ih primenjuješ.
 
 ```bash
-python3 deadair.py transcript.srt              # srt, vtt or whisper json
+python3 deadair.py transcript.srt              # srt, vtt ili whisper json
 python3 deadair.py transcript.srt --floor 0.35 --json
 ```
 
-No transcript yet? Ask for one, or produce one first - `whisper`, `faster-whisper`, or the caption
-track YouTube generates on an unlisted upload all work. Do not guess at timings.
+Još nemaš transkript? Traži ga ili ga prvo napravi — rade `whisper`, `faster-whisper` ili titlovi
+koje YouTube napravi za otpremanje koje nije javno. Ne nagađaj vremenske oznake.
 
-## What it finds
+## Šta pronalazi
 
-- **DEAD** - gaps longer than the floor, trimmed from the MIDDLE so both sides keep a breath.
-  Cutting flush against speech is what makes a tightened take sound gasping.
-- **FILLER** - cues that are nothing but "um", "so yeah", "basically".
-- **REPEAT** - a sentence restarted. Compared against the last cue that was actually speech, not
-  the literal previous cue, because most retakes have an "um" between the two attempts.
+- **PAUZA** (`DEAD` u JSON-u) — praznine duže od praga, skraćene po SREDINI tako da sa obe strane ostane predah.
+  Ako isečeš tik uz govor, zategnut snimak zvuči zadihano.
+- **POŠTAPALICA** (`FILLER`) — delove koji sadrže samo poštapalice poput „hm“, „pa da“, „uglavnom“.
+- **PONAVLJANJE** (`REPEAT`) — rečenicu započetu ispočetka. Poredi je sa poslednjim delom koji je zaista govor,
+  a ne doslovno prethodnim delom, jer se između dva pokušaja često nalazi „hm“.
 
-## What it will not do
+## Šta neće uraditi
 
-It does not touch media. It has no opinion about your B-roll. A 40% cut on the report is a 40% cut
-of SPEECH, and if the video has a long silent demo in it that number is wrong - check the report
-against the footage before you trust the runtime at the bottom.
+Ne menja medijsku datoteku. Nema stav o tvom B-rollu. Rez od 40% u izveštaju znači rez od 40%
+GOVORA. Ako video sadrži dugu tihu demonstraciju, taj broj je pogrešan — proveri izveštaj uz
+snimak pre nego što poveruješ trajanju na dnu.
 
-## The gate
+## Završna provera
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Ovde se ništa ne objavljuje. Ova veština piše, a ti objavljuješ. Svaki rezultat se završava blokom
+koji možeš da kopiraš, a poslednji red svakog pokretanja je pitanje: **objavljuješ ili menjaš?**

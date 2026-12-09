@@ -1,267 +1,381 @@
 {
  "version": "1.0",
- "note": "21 hook formulas for YouTube. A YouTube hook is the first 15 seconds and it does three jobs: confirm the click the title promised, raise a question the viewer cannot close, and prove the payoff exists. A hook that only does the third is a summary and it leaks. Every formula here carries the shape, a worked example, the failure mode, and the patterns hookscore.py classifies transcribed speech against.",
+ "note": "21 formula za YouTube udice. YouTube udica je prvih 15 sekundi i ima tri zadatka: potvrđuje ono što je naslov obećao klikom, otvara pitanje koje gledalac ne može da zanemari i dokazuje da obećani rezultat postoji. Udica koja radi samo treće jeste sažetak i gubi publiku. Svaka formula ovde sadrži strukturu, razrađen primer, razlog zbog kog ne uspeva i obrasce po kojima hookscore.py klasifikuje transkribovan govor.",
  "rules": [
-  "Confirm the title in the first sentence. A hook that ignores its own title is why people leave at 0:08.",
-  "One idea. A hook carrying two promises keeps neither.",
-  "Specific beats big. '400 to 200,000 in seven months' outperforms 'massive growth'.",
-  "Show the artifact inside 20 seconds if you promised one.",
-  "Never open with who you are. The subscribe pitch has not been earned yet."
+  "Potvrdi naslov u prvoj rečenici. Ako udica zanemari sopstveni naslov, ljudi odlaze na 0:08.",
+  "Jedna ideja. Udica sa dva obećanja ne ispuni nijedno.",
+  "Konkretno je jače od velikog. „Od 400 do 200.000 za sedam meseci“ nadmašuje „ogroman rast“.",
+  "Pokaži obećani rezultat u prvih 20 sekundi.",
+  "Nikada ne počinji predstavljanjem. Poziv na pretplatu još nije zaslužen."
  ],
  "hooks": [
   {
    "id": "the-statistic",
    "name": "The Statistic",
-   "shape": "A number the viewer did not know, stated flat, then the consequence.",
-   "example": "97% of the people who start a channel quit before video 30. Here is what the other 3% do differently.",
-   "fails_when": "Dies if the number is vague or unverifiable. Say the source out loud.",
+   "name_sr": "Statistika",
+   "shape": "Broj koji gledalac nije znao, izrečen direktno, pa posledica.",
+   "example": "97% ljudi koji pokrenu kanal odustane pre 30. videa. Evo šta preostalih 3% radi drugačije.",
+   "fails_when": "Ne uspeva ako je broj neodređen ili neproverljiv. Izgovori izvor naglas.",
    "match": [
     "\\b\\d+(\\.\\d+)?\\s?%",
     "\\b\\d+ (out of|in) \\d+\\b",
     "\\b\\d{2,}(,\\d{3})+\\b"
-   ]
+   ],
+   "match_sr": []
   },
   {
    "id": "someone-elses-result",
    "name": "Someone Else's Result",
-   "shape": "A named person's outcome, then the mechanism.",
-   "example": "This channel went from 400 subscribers to 200,000 in seven months on one format. I mapped it.",
-   "fails_when": "Do not invent the number. If you cannot name the channel, use a different formula.",
+   "name_sr": "Tuđi rezultat",
+   "shape": "Rezultat imenovane osobe, pa mehanizam koji ga je doneo.",
+   "example": "Ovaj kanal je porastao sa 400 pretplatnika na 200.000 za sedam meseci zahvaljujući jednom formatu. Analizirao sam ga.",
+   "fails_when": "Ne izmišljaj broj. Ako ne možeš da navedeš kanal, koristi drugu formulu.",
    "match": [
     "\\bthis (channel|guy|creator|account)\\b",
     "\\bwent from .* to\\b",
     "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b"
+   ],
+   "match_sr": [
+    "\\bovaj (kanal|autor|nalog)\\b",
+    "\\bporastao je sa .* na\\b",
+    "\\bza (jednu|dve|tri|\\d+) (nedelju|mesec|godinu)\\b"
    ]
   },
   {
    "id": "the-mistake",
    "name": "The Mistake",
-   "shape": "Name the error the viewer is probably making right now.",
-   "example": "Your first 30 seconds are why nobody finishes your videos. It is not the topic.",
-   "fails_when": "Only works if the mistake is common and the viewer can check it in one second.",
+   "name_sr": "Greška",
+   "shape": "Imenuj grešku koju gledalac verovatno upravo pravi.",
+   "example": "Tvojih prvih 30 sekundi je razlog zbog kog niko ne gleda tvoje videe do kraja. Tema nije problem.",
+   "fails_when": "Radi samo ako je greška česta i gledalac može da je proveri za jednu sekundu.",
    "match": [
     "\\byou('re| are) (probably |still )?(doing|making)\\b",
     "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
     "\\bstop (doing )?\\b"
+   ],
+   "match_sr": [
+    "\\b(verovatno|još uvek) (radiš|praviš)\\b",
+    "\\bgreška koju\\b",
+    "\\bprestani da\\b"
    ]
   },
   {
    "id": "contrarian-flip",
    "name": "Contrarian Flip",
-   "shape": "State the accepted advice, then reject it.",
-   "example": "Everyone says post daily. I posted once a week for a year and tripled the channel.",
-   "fails_when": "Needs evidence in the next 15 seconds or it reads as contrarian for its own sake.",
+   "name_sr": "Kontraobrt",
+   "shape": "Navedi prihvaćen savet, pa ga odbaci.",
+   "example": "Svi kažu da objavljuješ svakog dana. Objavljivao sam jednom nedeljno godinu dana i utrostručio kanal.",
+   "fails_when": "U narednih 15 sekundi moraš da ponudiš dokaz ili deluje kao suprotstavljanje radi suprotstavljanja.",
    "match": [
     "\\beveryone (says|thinks|tells you)\\b",
     "\\bis (actually )?wrong\\b",
     "\\bnobody (tells|talks about)\\b"
+   ],
+   "match_sr": [
+    "\\bsvi (kažu|misle)\\b",
+    "\\bzapravo (nije tačno|greši)\\b",
+    "\\bniko ti ne (kaže|govori)\\b"
    ]
   },
   {
    "id": "the-reveal",
    "name": "The Reveal",
-   "shape": "Promise a specific thing will be shown, then show it.",
-   "example": "I am going to show you the exact prompt, on screen, that wrote this video.",
-   "fails_when": "You have to actually show it, early. A reveal at 8:00 is a retention cliff at 1:00.",
+   "name_sr": "Otkrivanje",
+   "shape": "Obećaj da ćeš pokazati nešto konkretno, pa to pokaži.",
+   "example": "Pokazaću ti tačan prompt, na ekranu, koji je napisao ovaj video.",
+   "fails_when": "Moraš zaista da ga pokažeš i to rano. Otkrivanje na 8:00 pravi pad zadržavanja na 1:00.",
    "match": [
     "\\bI('m| am) going to show you\\b",
     "\\bhere('s| is) (the|exactly)\\b",
     "\\bon screen\\b"
+   ],
+   "match_sr": [
+    "\\bpokazaću ti\\b",
+    "\\bevo (tačno|upravo)\\b",
+    "\\bna ekranu\\b"
    ]
   },
   {
    "id": "the-superlative",
    "name": "The Superlative",
-   "shape": "The single best/worst/fastest of a category.",
-   "example": "This is the fastest way to turn one long video into thirty Shorts.",
-   "fails_when": "Superlatives are cheap. Earn it by naming what it beat.",
+   "name_sr": "Superlativ",
+   "shape": "Jedna najbolja, najgora ili najbrža stvar u kategoriji.",
+   "example": "Ovo je najbrži način da jedan dugačak video pretvoriš u trideset Shorts snimaka.",
+   "fails_when": "Superlativi su jeftini. Opravdaj ga tako što ćeš reći šta je pobedio.",
    "match": [
     "\\bthe (best|worst|fastest|easiest|only)\\b",
     "\\bnumber one\\b"
+   ],
+   "match_sr": [
+    "\\b(najbolji|najgori|najbrži|najlakši|jedini)\\b"
    ]
   },
   {
    "id": "the-clock",
    "name": "The Clock",
-   "shape": "Bound the payoff in time.",
-   "example": "In the next six minutes you will have a working title, thumbnail and script for your next video.",
-   "fails_when": "The clock has to be true. Overrun it and the next video's hook is not believed.",
+   "name_sr": "Rok u vremenu",
+   "shape": "Ograniči vreme do ispunjenja obećanja.",
+   "example": "U narednih šest minuta imaćeš gotov naslov, sličicu i scenario za sledeći video.",
+   "fails_when": "Vremensko obećanje mora da bude tačno. Prekoračiš li ga, gledalac neće verovati udici sledećeg videa.",
    "match": [
     "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
     "\\bby the end of this video\\b",
     "\\bunder \\d+\\b"
+   ],
+   "match_sr": [
+    "\\bu naredn(ih|a) \\d+ (sekundi|minuta|sati)\\b",
+    "\\bdo kraja ovog videa\\b",
+    "\\bza manje od \\d+\\b"
    ]
   },
   {
    "id": "i-tried-it",
    "name": "I Tried It",
-   "shape": "First-person experiment with a stated cost.",
-   "example": "I let an AI run my channel for 30 days. I did not touch the uploads.",
-   "fails_when": "Needs a real cost - time, money, risk - or there is no stake.",
+   "name_sr": "Probao sam",
+   "shape": "Eksperiment iz prvog lica sa jasno navedenom cenom.",
+   "example": "Pustio sam AI da vodi moj kanal 30 dana. Nisam dirao objave.",
+   "fails_when": "Potrebna je stvarna cena — vreme, novac ili rizik — inače nema uloga.",
    "match": [
     "\\bI (tried|spent|tested|let|gave)\\b",
     "\\bfor \\d+ (days|weeks|months)\\b",
     "\\bso you don'?t have to\\b"
+   ],
+   "match_sr": [
+    "\\b(probao|testirao|dao|pustio) sam\\b",
+    "\\b\\d+ (dana|nedelja|meseci)\\b",
+    "\\bda ti ne moraš\\b"
    ]
   },
   {
    "id": "the-question",
    "name": "The Question",
-   "shape": "Ask the exact question the viewer typed into search.",
-   "example": "Why do your videos die at 30 seconds when the topic is fine?",
-   "fails_when": "Must be the viewer's question, not yours. Pull it from your own comments.",
+   "name_sr": "Pitanje",
+   "shape": "Postavi tačno pitanje koje je gledalac uneo u pretragu.",
+   "example": "Zašto tvoji videi propadnu na 30. sekundi kada je tema dobra?",
+   "fails_when": "To mora da bude pitanje gledaoca, ne tvoje. Uzmi ga iz svojih komentara.",
    "match": [
     "^(why|how|what|when|should|can|do|does|is)\\b",
     "\\?\\s*$"
+   ],
+   "match_sr": [
+    "^(zašto|kako|šta|kada|da li|možeš li)\\b"
    ]
   },
   {
    "id": "the-before-after",
    "name": "Before and After",
-   "shape": "Two states, one cut between them.",
-   "example": "This was my thumbnail. This is my thumbnail now. Same video, four times the click-through.",
-   "fails_when": "Only works with a visual. Do not use it on a talking-head-only video.",
+   "name_sr": "Pre i posle",
+   "shape": "Dva stanja sa jednim rezom između njih.",
+   "example": "Ovo je bila moja sličica. Ovako izgleda sada. Isti video, četiri puta veća stopa klikova.",
+   "fails_when": "Radi samo uz vizuelni prikaz. Ne koristi za video u kom se vidi samo osoba koja govori.",
    "match": [
     "\\bbefore\\b.*\\bafter\\b",
     "\\bthis was\\b.*\\bthis is\\b",
     "\\bused to\\b"
+   ],
+   "match_sr": [
+    "\\bpre\\b.*\\bposle\\b",
+    "\\bovo je bilo\\b.*\\bovo je sada\\b"
    ]
   },
   {
    "id": "the-teardown",
    "name": "The Teardown",
-   "shape": "Take a real thing apart in public.",
-   "example": "I pulled the nine most-viewed AI videos of the month and broke down what the titles share.",
-   "fails_when": "Name what you pulled and how many. A teardown of one example is an anecdote.",
+   "name_sr": "Rastavljanje",
+   "shape": "Javno rastavi stvaran primer na delove.",
+   "example": "Izdvojio sam devet najgledanijih AI videa ovog meseca i analizirao šta im je zajedničko u naslovima.",
+   "fails_when": "Navedi šta si izdvojio i koliko toga ima. Analiza jednog primera je anegdota.",
    "match": [
     "\\b(broke|break|breaking) (it )?down\\b",
     "\\bteardown\\b",
     "\\banalys(ed|ed|is|e)\\b",
     "\\bI pulled\\b"
+   ],
+   "match_sr": [
+    "\\b(rastavio|analizirao) sam\\b",
+    "\\bdetaljna analiza\\b"
    ]
   },
   {
    "id": "the-stack",
    "name": "The Stack",
-   "shape": "Two named tools combined into one outcome.",
-   "example": "Claude plus your YouTube Studio export gives you next week's upload schedule in one prompt.",
-   "fails_when": "Both tools must be nameable and the outcome must need both.",
+   "name_sr": "Spoj alata",
+   "shape": "Spoji dva imenovana alata u jedan rezultat.",
+   "example": "Claude i izvoz iz YouTube Studija daju ti raspored objava za sledeću nedelju iz jednog prompta.",
+   "fails_when": "Oba alata moraju da imaju ime, a rezultat mora da zahteva oba.",
    "match": [
     "\\b\\w+ (plus|\\+) \\w+\\b",
     "\\bcombine\\b",
     "\\btogether\\b"
+   ],
+   "match_sr": [
+    "\\bkombinuj .* sa\\b",
+    "\\bzajedno daju\\b"
    ]
   },
   {
    "id": "the-warning",
    "name": "The Warning",
-   "shape": "A cost the viewer is about to pay.",
-   "example": "Do not upload another video until you check this one setting.",
-   "fails_when": "If the cost is small the hook is a lie. Reserve it.",
+   "name_sr": "Upozorenje",
+   "shape": "Cena koju će gledalac uskoro platiti.",
+   "example": "Nemoj da objaviš još jedan video dok ne proveriš ovo podešavanje.",
+   "fails_when": "Ako je cena mala, udica laže. Čuvaj ovu formulu za važne stvari.",
    "match": [
     "\\bdo not\\b",
     "\\bdon'?t (upload|post|publish|start)\\b",
     "\\bbefore you\\b",
     "\\bstop\\b"
+   ],
+   "match_sr": [
+    "\\bnemoj\\b",
+    "\\bpre nego što\\b",
+    "\\bprestani\\b"
    ]
   },
   {
    "id": "the-list",
    "name": "The List",
-   "shape": "A counted set, with the count in the first line.",
-   "example": "Seven things I would do differently if I started a channel in 2026.",
-   "fails_when": "The count must be exact and every item must be different in kind.",
+   "name_sr": "Lista",
+   "shape": "Prebrojan skup sa brojem u prvoj rečenici.",
+   "example": "Sedam stvari koje bih uradio drugačije kada bih pokrenuo kanal 2026. godine.",
+   "fails_when": "Broj mora da bude tačan, a svaka stavka drugačije vrste.",
    "match": [
     "^\\d+ \\w+",
     "\\b(here are|these are) \\d+\\b"
+   ],
+   "match_sr": [
+    "\\b(evo|ovo je) \\d+\\b"
    ]
   },
   {
    "id": "the-receipt",
    "name": "The Receipt",
-   "shape": "Show the artifact first, explain second.",
-   "example": "This is the analytics page. This video did 40% of the channel's watch time. Here is why.",
-   "fails_when": "Requires a real screenshot. A described receipt is not a receipt.",
+   "name_sr": "Dokaz",
+   "shape": "Prvo pokaži dokaz, pa ga objasni.",
+   "example": "Ovo je stranica analitike. Ovaj video je doneo 40% vremena gledanja kanala. Evo zašto.",
+   "fails_when": "Zahteva pravi snimak ekrana. Opisani dokaz nije dokaz.",
    "match": [
     "\\bthis is (the|my)\\b",
     "\\bscreenshot\\b",
     "\\bproof\\b",
     "\\breceipts?\\b"
+   ],
+   "match_sr": [
+    "\\bovo je (moj|moja|dokaz)\\b",
+    "\\bsnimak ekrana\\b",
+    "\\bdokaz\\b"
    ]
   },
   {
    "id": "the-insider",
    "name": "The Insider",
-   "shape": "Information from inside a system.",
-   "example": "YouTube tells you which videos are underperforming. Almost nobody opens the report.",
-   "fails_when": "Do not claim insider access you do not have.",
+   "name_sr": "Insajderska informacija",
+   "shape": "Informacija iz unutrašnjosti nekog sistema.",
+   "example": "YouTube ti kaže koji videi imaju slabiji učinak. Skoro niko ne otvara taj izveštaj.",
+   "fails_when": "Ne tvrdi da imaš insajderski pristup koji nemaš.",
    "match": [
     "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
     "\\bhidden\\b",
     "\\bburied\\b"
+   ],
+   "match_sr": [
+    "\\b(skoro niko|većina ljudi) (ne zna|ne otvara|ne koristi)\\b",
+    "\\bskriveno\\b",
+    "\\bzakopano\\b"
    ]
   },
   {
    "id": "the-impossible",
    "name": "The Impossible Claim",
-   "shape": "State something that sounds untrue, then prove it.",
-   "example": "You can write, title, thumbnail and schedule a week of videos without opening a single editor.",
-   "fails_when": "The proof has to start within 20 seconds or it reads as clickbait.",
+   "name_sr": "Nemoguća tvrdnja",
+   "shape": "Iznesi tvrdnju koja zvuči netačno, pa je dokaži.",
+   "example": "Možeš da napišeš, nasloviš, napraviš sličice i zakažeš nedelju videa bez otvaranja ijednog editora.",
+   "fails_when": "Dokaz mora da počne u prvih 20 sekundi ili deluje kao mamac za klikove.",
    "match": [
     "\\bwithout\\b",
     "\\bnever\\b",
     "\\bin one\\b",
     "\\bzero\\b"
+   ],
+   "match_sr": [
+    "\\bbez (otvaranja|ijednog|ijedne)\\b",
+    "\\bnikada\\b",
+    "\\bnula\\b"
    ]
   },
   {
    "id": "the-comparison",
    "name": "The Comparison",
-   "shape": "Two named options, one winner.",
-   "example": "I wrote the same video three ways. One of them held 62% and the other two did not.",
-   "fails_when": "Say the losing option out loud. A comparison with no loser is an advert.",
+   "name_sr": "Poređenje",
+   "shape": "Dve imenovane mogućnosti i jedan pobednik.",
+   "example": "Napisao sam isti video na tri načina. Jedan je zadržao 62% gledalaca, a druga dva nisu.",
+   "fails_when": "Izgovori gubitničku mogućnost naglas. Poređenje bez gubitnika je reklama.",
    "match": [
     "\\bvs\\.?\\b",
     "\\bversus\\b",
     "\\bwhich (one )?(is|wins)\\b",
     "\\bsame .* (three|two) ways\\b"
+   ],
+   "match_sr": [
+    "\\bprotiv\\b",
+    "\\bkoji pobeđuje\\b",
+    "\\bisti .* na (dva|tri) načina\\b"
    ]
   },
   {
    "id": "the-origin",
    "name": "The Origin",
-   "shape": "Where a result actually came from.",
-   "example": "Every video on this channel starts in the same 12-line file. Here it is.",
-   "fails_when": "Works once per channel. It is a reveal about you, and you only have one.",
+   "name_sr": "Poreklo",
+   "shape": "Pokaži odakle je rezultat zaista došao.",
+   "example": "Svaki video na ovom kanalu počinje u istom fajlu od 12 redova. Evo ga.",
+   "fails_when": "Radi jednom po kanalu. To je otkrivanje nečega o tebi, a imaš samo jedno.",
    "match": [
     "\\bevery (video|post) .* starts\\b",
     "\\bit all (starts|started)\\b",
     "\\bthe (real )?reason\\b"
+   ],
+   "match_sr": [
+    "\\bsvaki (video|snimak) .* počinje\\b",
+    "\\bsve je počelo\\b",
+    "\\bpravi razlog\\b"
    ]
   },
   {
    "id": "the-deadline",
    "name": "The Deadline",
-   "shape": "Something is changing on a date.",
-   "example": "The old description format stops mattering this month. Here is what replaces it.",
-   "fails_when": "Only use with a real, checkable date. This is the fastest formula to lose trust with.",
+   "name_sr": "Krajnji rok",
+   "shape": "Nešto se menja određenog datuma.",
+   "example": "Stari format opisa prestaje da bude važan ovog meseca. Evo šta ga menja.",
+   "fails_when": "Koristi samo uz stvaran, proverljiv datum. Ovom formulom se najbrže gubi poverenje.",
    "match": [
     "\\b(this|next) (week|month|year)\\b",
     "\\bis changing\\b",
     "\\bno longer\\b",
     "\\bas of\\b"
+   ],
+   "match_sr": [
+    "\\b(ove|sledeće) (nedelje|meseca|godine)\\b",
+    "\\bse menja\\b",
+    "\\bviše ne\\b",
+    "\\bod \\d+\\b"
    ]
   },
   {
    "id": "the-direct-address",
    "name": "The Direct Address",
-   "shape": "Name the exact viewer in the first six words.",
-   "example": "If you have under a thousand subscribers, this is the only video you need this week.",
-   "fails_when": "Narrow beats broad. 'If you make videos' addresses nobody.",
+   "name_sr": "Direktno obraćanje",
+   "shape": "Imenuj tačnog gledaoca u prvih šest reči.",
+   "example": "Ako imaš manje od hiljadu pretplatnika, ovo je jedini video koji ti treba ove nedelje.",
+   "fails_when": "Usko je bolje od širokog. „Ako praviš videe“ ne obraća se nikome.",
    "match": [
     "^if you\\b",
     "\\bfor (anyone|everyone|people) who\\b",
     "\\byou specifically\\b"
+   ],
+   "match_sr": [
+    "^ako (imaš|praviš|želiš)\\b",
+    "\\bza (svakoga|ljude) koji\\b",
+    "\\bbaš tebi\\b"
    ]
   }
  ]

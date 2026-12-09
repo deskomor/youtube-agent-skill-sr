@@ -1,58 +1,59 @@
 ---
 name: yt-script
 description: >-
-  Write a YouTube video script from a raw idea - hook options off 21
-  formulas, scored, then the full spoken script with the retention beats
-  marked. Use whenever the user wants a video script, a hook, an opening
-  line, "what should I say", "write my next video", or is about to record
-  and does not have the first fifteen seconds yet.
+  Napiši scenario za YouTube video od sirove ideje — predloži uvodne udice po 21
+  formuli, oceni ih, pa napiši ceo govorni scenario sa označenim tačkama za
+  zadržavanje pažnje. Koristi kad god korisnik želi scenario za video, udicu,
+  uvodnu rečenicu, pita „šta da kažem“ ili „napiši moj sledeći video“, ili se
+  sprema da snima, a još nema prvih petnaest sekundi.
+  Primeri na engleskom: „what should I say“, „write my next video“.
 ---
 
 # yt-script
 
-One idea into a script somebody finishes.
+Pretvori jednu ideju u scenario koji će neko odgledati do kraja.
 
-Two tools live in this folder and both actually run. Use them. Do not eyeball the hook.
+U ovoj fascikli su dva alata i oba zaista rade. Koristi ih. Ne ocenjuj udicu odokativno.
 
 ```bash
-python3 hookscore.py hooks.txt              # rank your hook options
-python3 hookscore.py --hook "one line"      # score a single one
+python3 hookscore.py hooks.txt              # rangiraj predloge udica
+python3 hookscore.py --hook "jedna rečenica" # oceni jednu udicu
 ```
 
-## Before you write
+## Pre nego što počneš da pišeš
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+1. Pročitaj `~/.claude/youtube/voice.md` ako postoji. To je korisnikov profil glasa: kako govori
+   pred kamerom, koje reči nikada ne koristi, kome se obraća i šta neće da tvrdi. Ako fajl ne
+   postoji, traži **tri njegova videa**, pročitaj ih ili transkribuj, zaključi kakav mu je glas i
+   napravi fajl. Scenario napisan pogrešnim glasom gori je nego nikakav, jer korisnik mora da ga
+   izgovori naglas.
+2. Nikada ne izmišljaj broj, rezultat ili izvor. Ako bi neki podatak pojačao scenario, a nemaš ga,
+   traži ga ili napiši rečenicu bez njega.
 
-## The shape
+## Struktura
 
-**The first 15 seconds is the whole job.** It does three things or the video leaks: confirm the
-click the title promised, open a question the viewer cannot close, and prove the payoff exists.
+**Prvih 15 sekundi je najvažnije.** One moraju da urade tri stvari ili gubiš publiku: potvrde
+ono što je naslov obećao klikom, otvore pitanje koje gledalac ne može da zanemari i dokažu da
+obećani rezultat postoji.
 
-1. **Hook.** Write FIVE against [the 21 formulas](hooks.json), run them through `hookscore.py`,
-   keep the top two, and show the user both with their scores. Never hand over one hook.
-2. **The turn** (0:15-0:45). Say what the video is going to do, in one sentence, and start doing it.
-   No channel intro, no "before we get started", no subscribe pitch. Those are the single most
-   common cause of the 0:30 cliff.
-3. **The body.** One idea per beat. Mark each beat with what is ON SCREEN, not just what is said -
-   a talking head with nothing to look at is a podcast.
-4. **The payoff.** Deliver the thing the hook promised, explicitly, and say that you are delivering
-   it: "that is the prompt, it is in the description".
-5. **The close.** One ask. Not three.
+1. **Udica.** Napiši PET predloga po [21 formuli](hooks.json), provuci ih kroz `hookscore.py`,
+   zadrži najbolja dva i prikaži korisniku oba sa ocenama. Nikada ne predaj samo jednu udicu.
+2. **Prelaz** (0:15–0:45). U jednoj rečenici reci šta će video uraditi i odmah počni. Bez uvoda
+   kanala, bez „pre nego što počnemo“ i bez poziva na pretplatu. To su najčešći uzroci pada na 0:30.
+3. **Glavni deo.** Jedna ideja po celini. Uz svaku celinu označi šta je NA EKRANU, a ne samo šta
+   se govori — lice koje priča bez ičega za gledanje jeste podkast.
+4. **Ispunjenje obećanja.** Jasno isporuči ono što je udica obećala i reci da to upravo radiš:
+   „to je taj prompt, nalazi se u opisu“.
+5. **Završetak.** Jedan poziv na akciju. Ne tri.
 
-## What to hand back
+## Šta predaješ
 
-- the two best hooks with their scored panels
-- the script, beat by beat, with `[ON SCREEN: ...]` on every beat
-- the runtime estimate at 150 words per minute
-- one line naming which formula the winning hook used and why it fits this idea
+- dve najbolje udice sa njihovim panelima ocena
+- scenario, celinu po celinu, sa `[NA EKRANU: ...]` uz svaku celinu
+- procenu trajanja pri 150 reči u minuti
+- jednu rečenicu koja navodi formulu pobedničke udice i objašnjava zašto odgovara ovoj ideji
 
-## The gate
+## Završna provera
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Ovde se ništa ne objavljuje. Ova veština piše, a ti objavljuješ. Svaki rezultat se završava blokom
+koji korisnik kopira, a poslednja rečenica svakog pokretanja glasi: **objavljuješ ili menjaš?**

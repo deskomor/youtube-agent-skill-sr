@@ -1,9 +1,10 @@
 ---
 name: yt-chapters
 description: >-
-  Write YouTube chapters from a transcript, validated against YouTube's own
-  rules so they actually render. Use for "add chapters", "timestamps",
-  "break this video into sections".
+  Napiši YouTube poglavlja iz transkripta i proveri ih prema pravilima samog
+  YouTube-a da bi se zaista prikazala. Koristi za „dodaj poglavlja“, „vremenske
+  oznake“ ili „podeli ovaj video na celine“.
+  Primeri na engleskom: „add chapters“, „timestamps“, „break this video into sections“.
 ---
 
 # yt-chapters
@@ -12,28 +13,28 @@ description: >-
 python3 chapters.py transcript.srt --target 8
 ```
 
-## The rules, which are not optional
+## Pravila koja nisu opciona
 
-A chapter list that breaks any of these silently does not become chapters at all - the block just
-sits in the description doing nothing:
+Ako lista poglavlja prekrši bilo koje od ovih pravila, bez upozorenja uopšte neće postati poglavlja —
+blok će samo stajati u opisu i neće raditi:
 
-- The first entry must be **00:00**.
-- There must be **at least three**.
-- Each must be **at least 10 seconds** long.
+- Prva stavka mora biti **00:00**.
+- Moraju postojati **najmanje tri** stavke.
+- Svaka mora trajati **najmanje 10 sekundi**.
 
-The tool checks all three and tells you when a list is invalid rather than letting you paste it.
+Alat proverava sva tri pravila i kaže ti kada lista nije ispravna, umesto da ti dozvoli da je nalepiš.
 
-## Retitle every line
+## Preimenuj svaki red
 
-`chapters.py` finds the BOUNDARIES well - it scores the pauses you actually took by how much the
-vocabulary shifts across them. The titles it emits are the topic words, and they are a draft. A
-chapter called "Thumbnails Titles Packaging" is a placeholder. Rewrite each one as the promise of
-that section, in the user's voice, three to five words.
+`chapters.py` dobro pronalazi GRANICE — ocenjuje pauze koje stvarno praviš prema tome koliko
+se rečnik menja oko njih. Naslovi koje ispisuje jesu ključne reči teme i predstavljaju nacrt.
+Poglavlje pod nazivom „Sličice Naslovi Pakovanje“ samo je privremen naziv. Prepravi svako u obećanje
+te celine, glasom korisnika, u tri do pet reči.
 
-Chapters are also a retention diagnostic: if a section cannot be named in five words, it is two
-sections or it is filler.
+Poglavlja su i dijagnostika zadržavanja publike: ako celinu ne možeš da imenuješ u pet reči, onda su
+to dve celine ili je u pitanju prazni hod.
 
-## The gate
+## Završna provera
 
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+Ovde se ništa ne objavljuje. Ova veština piše, a ti objavljuješ. Svaki rezultat se završava blokom
+koji možeš da kopiraš, a poslednji red svakog pokretanja je pitanje: **objavljuješ ili menjaš?**
